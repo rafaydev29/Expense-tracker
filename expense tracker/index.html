@@ -3,618 +3,641 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Professional Budget Tracker</title>
+    <title>Pro Budget Tracker</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
     <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a0ca3;
+            --secondary: #4cc9f0;
+            --success: #10b981;
+            --danger: #ef476f;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #94a3b8;
+            --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --shadow: 0 10px 40px -10px rgba(0,0,0,0.1);
+            --radius: 20px;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            font-family: 'Inter', sans-serif;
         }
-        
+
         body {
-            background: linear-gradient(135deg, #f5f7fa 0%, #e4e7f0 100%);
-            color: #2b2d42;
+            background: var(--bg-gradient);
+            color: var(--dark);
             min-height: 100vh;
-            padding: 30px;
             display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        
-        .container {
-            width: 100%;
-            max-width: 1200px;
-        }
-        
-        header {
-            text-align: center;
-            margin-bottom: 40px;
+            justify-content: center;
             padding: 20px;
+            line-height: 1.6;
         }
-        
-        header h1 {
-            font-size: 3rem;
-            font-weight: 700;
-            background: linear-gradient(45deg, #4361ee, #3f37c9);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            margin-bottom: 10px;
-        }
-        
-        header p {
-            font-size: 1.1rem;
-            color: #6c757d;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-        
-        .dashboard {
+
+        .app-container {
+            width: 100%;
+            max-width: 1400px;
             display: grid;
             grid-template-columns: 1fr;
             gap: 30px;
         }
-        
-        @media (min-width: 992px) {
-            .dashboard {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-        
-        .card {
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-            padding: 30px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
-        }
-        
-        .card-header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 25px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-        }
-        
-        .card-header i {
-            font-size: 1.5rem;
-            color: #4361ee;
-            margin-right: 12px;
-            background: rgba(67, 97, 238, 0.1);
-            width: 50px;
-            height: 50px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .card-header h2 {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: #2b2d42;
-        }
-        
-        .input-group {
-            margin-bottom: 25px;
-        }
-        
-        .input-group label {
-            display: block;
-            font-size: 1rem;
-            font-weight: 500;
+
+        header {
+            text-align: center;
             margin-bottom: 10px;
-            color: #2b2d42;
-            display: flex;
-            align-items: center;
         }
-        
-        .input-group label i {
-            margin-right: 10px;
-            color: #4361ee;
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
         }
-        
-        input[type="number"] {
-            width: 100%;
-            padding: 16px 20px;
-            border: 2px solid #e9ecef;
-            border-radius: 12px;
+
+        header p {
+            color: var(--gray);
             font-size: 1.1rem;
-            font-family: 'Segoe UI', sans-serif;
-            transition: all 0.3s ease;
-            background: #f8f9fa;
         }
-        
-        input[type="number"]:focus {
-            outline: none;
-            border-color: #4361ee;
-            background: white;
-            box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.2);
-        }
-        
-        .btn-container {
-            display: flex;
-            gap: 15px;
-            margin-top: 10px;
-            flex-wrap: wrap;
-        }
-        
-        button {
-            border: none;
-            padding: 16px 30px;
-            border-radius: 12px;
-            cursor: pointer;
-            font-size: 1rem;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
-        
-        button i {
-            font-size: 1.2rem;
-        }
-        
-        .btn-primary {
-            background: #4361ee;
-            color: white;
-            flex: 1;
-        }
-        
-        .btn-primary:hover {
-            background: #3a5a8a;
-        }
-        
-        .btn-reset {
-            background: #e74c3c;
-            color: white;
-        }
-        
-        .btn-reset:hover {
-            background: #c0392b;
-        }
-        
-        .expense-grid {
+
+        .dashboard-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 20px;
+            gap: 30px;
         }
-        
-        @media (min-width: 768px) {
-            .expense-grid {
-                grid-template-columns: repeat(2, 1fr);
+
+        @media (min-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 350px 1fr;
+                align-items: start;
             }
         }
-        
-        .expense-card {
-            background: #f8f9fa;
-            border-radius: 12px;
-            padding: 20px;
-            border-left: 4px solid #4361ee;
-            transition: all 0.3s ease;
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: transform 0.3s ease;
+            overflow: hidden;
         }
-        
-        .expense-card:hover {
-            background: white;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-        }
-        
-        .expense-header {
+
+        .card-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 15px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 15px;
         }
-        
-        .expense-header h3 {
-            font-size: 1.2rem;
+
+        .card-header h2 {
+            font-size: 1.25rem;
             font-weight: 600;
-            color: #2b2d42;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
-        
+
+        .card-header i {
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 14px 14px 14px 45px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+            background: #f8fafc;
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: rgba(239, 71, 111, 0.1);
+            color: var(--danger);
+            margin-top: 15px;
+        }
+
+        .btn-danger:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .summary-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .summary-item {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            border: 1px solid #f1f5f9;
+        }
+
+        .summary-item h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+
+        .summary-item .value {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .text-success { color: var(--success); }
+        .text-danger { color: var(--danger); }
+        .text-primary { color: var(--primary); }
+
+        .content-split {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        @media (min-width: 768px) {
+            .content-split {
+                grid-template-columns: 1fr 1.5fr;
+            }
+        }
+
+        .chart-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+            position: relative;
+        }
+
+        .donut-chart {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(#e2e8f0 0deg 360deg);
+            position: relative;
+            transition: background 1s ease;
+        }
+
+        .donut-chart::after {
+            content: "";
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 140px; height: 140px;
+            background: var(--card-bg);
+            border-radius: 50%;
+        }
+
+        .chart-legend {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+        }
+
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+
+        .expense-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .expense-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .expense-list::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .expense-list::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        .expense-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+            transition: transform 0.2s;
+        }
+
+        .expense-item:hover {
+            transform: translateX(5px);
+        }
+
+        .expense-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .expense-name {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .expense-amount {
+            font-weight: 700;
+            color: var(--danger);
+        }
+
         .expense-actions {
             display: flex;
             gap: 10px;
         }
-        
-        .btn-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
+
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1rem;
-            padding: 0;
+            transition: all 0.2s;
+            color: var(--gray);
         }
-        
-        .btn-edit {
-            background: rgba(76, 201, 240, 0.1);
-            color: #4cc9f0;
+
+        .action-btn:hover {
+            background: #f1f5f9;
+            color: var(--dark);
         }
-        
-        .btn-edit:hover {
-            background: #4cc9f0;
-            color: white;
+
+        .action-btn.delete:hover {
+            background: #fee2e2;
+            color: var(--danger);
         }
-        
-        .btn-delete {
-            background: rgba(247, 37, 133, 0.1);
-            color: #f72585;
-        }
-        
-        .btn-delete:hover {
-            background: #f72585;
-            color: white;
-        }
-        
-        .expense-value {
-            font-size: 2rem;
-            font-weight: 700;
-            color: #4361ee;
-            text-align: center;
-            padding: 10px 0;
-        }
-        
-        .summary-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
-            margin-top: 20px;
-        }
-        
-        @media (min-width: 576px) {
-            .summary-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-        
-        .summary-card {
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-            padding: 25px;
-            text-align: center;
-        }
-        
-        .summary-card h4 {
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin-bottom: 15px;
-            color: #2b2d42;
+
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
             display: flex;
-            align-items: center;
-            justify-content: center;
+            flex-direction: column;
             gap: 10px;
         }
-        
-        .summary-card h4 i {
-            color: #4361ee;
+
+        .toast {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 300px;
+            border-left: 4px solid var(--primary);
+            transform: translateX(120%);
         }
-        
-        .summary-card input {
-            width: 100%;
-            padding: 15px;
-            font-size: 1.5rem;
-            font-weight: 700;
+
+        .toast.success { border-color: var(--success); }
+        .toast.error { border-color: var(--danger); }
+
+        .empty-state {
             text-align: center;
-            border: none;
-            background: transparent;
-            color: #2b2d42;
+            padding: 40px;
+            color: var(--gray);
         }
-        
-        #totalid {
-            color: #e74c3c;
-        }
-        
-        #saving {
-            color: #2ecc71;
-        }
-        
-        .footer {
-            text-align: center;
-            margin-top: 40px;
-            color: #6c757d;
-            font-size: 0.9rem;
-        }
-        
-        .footer a {
-            color: #4361ee;
-            text-decoration: none;
-            font-weight: 500;
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.3;
         }
     </style>
 </head>
 <body>
-    <div class="container">
+
+    <div class="app-container">
         <header>
-            <h1>Professional Budget Tracker</h1>
-            <p>Manage your finances efficiently with this intuitive budgeting tool</p>
+            <h1>FinTrack Pro</h1>
+            <p>Intelligent Budget Management System</p>
         </header>
-        
-        <div class="dashboard">
-            <div class="card">
+
+        <div class="dashboard-grid">
+            <aside class="card input-section">
                 <div class="card-header">
-                    <i class="fas fa-pen-to-square"></i>
-                    <h2>Budget Information</h2>
+                    <h2><i class="fas fa-wallet"></i> Budget Entry</h2>
                 </div>
-                
-                <form id="form_id">
-                    <div class="input-group">
-                        <label><i class="fas fa-money-bill-wave"></i> Add Income</label>
-                        <input type="number" id="income_entry_field" placeholder="Enter your income">
+
+                <form id="budgetForm">
+                    <div class="form-group">
+                        <label>Total Monthly Income</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-dollar-sign"></i>
+                            <input type="number" id="incomeInput" placeholder="0.00" min="0" step="0.01">
+                        </div>
                     </div>
+
+                    <div class="form-group">
+                        <label>Add New Expense</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-tag"></i>
+                            <input type="text" id="expenseName" placeholder="e.g. Groceries">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <i class="fas fa-receipt"></i>
+                            <input type="number" id="expenseAmount" placeholder="Amount" min="0" step="0.01">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Transaction
+                    </button>
                     
-                    <div class="input-group">
-                        <label><i class="fas fa-cart-shopping"></i> Expense 1</label>
-                        <input type="number" id="expense_entry_field1" placeholder="Enter expense amount">
-                    </div>
-                    
-                    <div class="input-group">
-                        <label><i class="fas fa-utensils"></i> Expense 2</label>
-                        <input type="number" id="expense_entry_field2" placeholder="Enter expense amount">
-                    </div>
-                    
-                    <div class="input-group">
-                        <label><i class="fas fa-house"></i> Expense 3</label>
-                        <input type="number" id="expense_entry_field3" placeholder="Enter expense amount">
-                    </div>
+                    <button type="button" id="resetBtn" class="btn btn-danger">
+                        <i class="fas fa-trash-alt"></i> Reset All Data
+                    </button>
                 </form>
-                
-                <div class="btn-container">
-                    <button class="btn-primary" onclick="boss()">
-                        <i class="fas fa-calculator"></i> Calculate Budget
-                    </button>
-                    <button class="btn-reset" onclick="globalremove()">
-                        <i class="fas fa-rotate"></i> Reset All
-                    </button>
-                </div>
-            </div>
-            
-            <div class="card">
+            </aside>
+
+            <main class="card display-section">
                 <div class="card-header">
-                    <i class="fas fa-chart-pie"></i>
-                    <h2>Budget Summary</h2>
+                    <h2><i class="fas fa-chart-line"></i> Financial Overview</h2>
                 </div>
-                
-                <div class="showing">
-                    <div class="expense-card">
-                        <div class="expense-header">
-                            <h3 id="hh1">Total Balance</h3>
-                            <div class="expense-actions">
-                                <button class="btn-icon btn-delete" onclick="del()">
-                                    <i class="fas fa-trash"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <div id="display_income" class="expense-value">0</div>
+
+                <div class="summary-row">
+                    <div class="summary-item">
+                        <h3>Total Income</h3>
+                        <div class="value text-primary" id="displayIncome">$0.00</div>
                     </div>
-                    
-                    <div class="expense-grid">
-                        <div class="expense-card">
-                            <div class="expense-header">
-                                <h3 id="hh2">Expense 1</h3>
-                                <div class="expense-actions">
-                                    <button class="btn-icon btn-edit" onclick="change2()">
-                                        <i class="fas fa-edit"></i>
-                                    </button>
-                                    <button class="btn-icon btn-delete" onclick="del2()">
-                                        <i class="fas fa-trash"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            <div id="display_expense1" class="expense-value">0</div>
-                        </div>
-                        
-                        <div class="expense-card">
-                            <div class="expense-header">
-                                <h3 id="hh3">Expense 2</h3>
-                                <div class="expense-actions">
-                                    <button class="btn-icon btn-edit" onclick="change3()">
-                                        <i class="fas fa-edit"></i>
-                                    </button>
-                                    <button class="btn-icon btn-delete" onclick="del3()">
-                                        <i class="fas fa-trash"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            <div id="display_expense2" class="expense-value">0</div>
-                        </div>
-                        
-                        <div class="expense-card">
-                            <div class="expense-header">
-                                <h3 id="hh4">Expense 3</h3>
-                                <div class="expense-actions">
-                                    <button class="btn-icon btn-edit" onclick="change4()">
-                                        <i class="fas fa-edit"></i>
-                                    </button>
-                                    <button class="btn-icon btn-delete" onclick="del4()">
-                                        <i class="fas fa-trash"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            <div id="display_expense3" class="expense-value">0</div>
+                    <div class="summary-item">
+                        <h3>Expenses</h3>
+                        <div class="value text-danger" id="displayExpenses">$0.00</div>
+                    </div>
+                    <div class="summary-item">
+                        <h3>Balance</h3>
+                        <div class="value text-success" id="displayBalance">$0.00</div>
+                    </div>
+                </div>
+
+                <div class="content-split">
+                    <div class="chart-container">
+                        <div class="donut-chart" id="expenseChart"></div>
+                        <div class="chart-legend" id="chartLegend">
+                            <span class="empty-state-text">No expenses yet</span>
                         </div>
                     </div>
-                    
-                    <div class="summary-grid">
-                        <div class="summary-card">
-                            <h4><i class="fas fa-receipt"></i> Total Expenses</h4>
-                            <input type="number" id="totalid" value="0" readonly>
-                        </div>
-                        
-                        <div class="summary-card">
-                            <h4><i class="fas fa-piggy-bank"></i> Savings</h4>
-                            <input type="text" id="saving" value="0" readonly>
+
+                    <div class="expense-list-container">
+                        <div id="expenseList" class="expense-list">
+                            <div class="empty-state">
+                                <i class="fas fa-clipboard-list"></i>
+                                <p>No expenses recorded. Start by adding one!</p>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-        
-        <div class="footer">
-            <p>© 2023 Professional Budget Tracker | Designed for smart financial management</p>
+            </main>
         </div>
     </div>
-    
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
     <script>
-        // All your original JavaScript code remains unchanged below
-        let form_variable=document.getElementById('form_id')
-        let income_entry_variable=document.getElementById('income_entry_field')
-        let expense_entry_variable1=document.getElementById('expense_entry_field1')
-        let expense_entry_variable2=document.getElementById('expense_entry_field2')
-        let expense_entry_variable3=document.getElementById('expense_entry_field3')
+        class BudgetApp {
+            constructor() {
+                this.state = {
+                    income: 0,
+                    expenses: []
+                };
+                this.colors = ['#4361ee', '#3a0ca3', '#7209b7', '#f72585', '#4cc9f0', '#10b981', '#f59e0b'];
+                this.elements = {
+                    incomeInput: document.getElementById('incomeInput'),
+                    expenseName: document.getElementById('expenseName'),
+                    expenseAmount: document.getElementById('expenseAmount'),
+                    form: document.getElementById('budgetForm'),
+                    resetBtn: document.getElementById('resetBtn'),
+                    displayIncome: document.getElementById('displayIncome'),
+                    displayExpenses: document.getElementById('displayExpenses'),
+                    displayBalance: document.getElementById('displayBalance'),
+                    expenseList: document.getElementById('expenseList'),
+                    expenseChart: document.getElementById('expenseChart'),
+                    chartLegend: document.getElementById('chartLegend'),
+                    toastContainer: document.getElementById('toastContainer')
+                };
+                this.init();
+            }
 
-        let display_income=document.getElementById('display_income')
-        let display_expense1=document.getElementById('display_expense1')
-        let display_expense2=document.getElementById('display_expense2')
-        let display_expense3=document.getElementById('display_expense3')
+            init() {
+                this.loadState();
+                this.bindEvents();
+                this.render();
+                gsap.from(".card", { duration: 0.8, y: 50, opacity: 0, stagger: 0.2, ease: "power3.out" });
+            }
 
-        let hh1=document.getElementById('hh1')
-        let hh2=document.getElementById('hh2')
-        let hh3=document.getElementById('hh3')
-        let hh4=document.getElementById('hh4')
+            loadState() {
+                const saved = localStorage.getItem('proBudgetTracker');
+                if (saved) this.state = JSON.parse(saved);
+            }
 
-        let totalid=document.getElementById('totalid')
-        let saving=document.getElementById('saving')
+            saveState() {
+                localStorage.setItem('proBudgetTracker', JSON.stringify(this.state));
+            }
 
-        let store=JSON.parse(localStorage.getItem('key')) || []
+            bindEvents() {
+                this.elements.form.addEventListener('submit', (e) => { e.preventDefault(); this.handleAddTransaction(); });
+                this.elements.resetBtn.addEventListener('click', () => { if(confirm("Are you sure you want to wipe all data?")) this.resetData(); });
+                this.elements.expenseList.addEventListener('click', (e) => {
+                    const deleteBtn = e.target.closest('.delete-btn');
+                    if (deleteBtn) this.deleteExpense(Number(deleteBtn.dataset.id));
+                });
+            }
 
-       function boss(){
-        let income=Number(income_entry_variable.value.trim())
-        let expense1=Number(expense_entry_variable1.value.trim())
-        let expense2=Number(expense_entry_variable2.value.trim())
-        let expense3=Number(expense_entry_variable3.value.trim())
+            handleAddTransaction() {
+                const incomeVal = parseFloat(this.elements.incomeInput.value);
+                const nameVal = this.elements.expenseName.value.trim();
+                const amountVal = parseFloat(this.elements.expenseAmount.value);
+                if (!isNaN(incomeVal)) { this.state.income = incomeVal; this.showToast('Income updated successfully', 'success'); }
+                if (nameVal && !isNaN(amountVal) && amountVal > 0) {
+                    const newExpense = { id: Date.now(), name: nameVal, amount: amountVal, color: this.colors[this.state.expenses.length % this.colors.length] };
+                    this.state.expenses.push(newExpense);
+                    this.showToast(`Added ${nameVal} to expenses`, 'success');
+                    this.elements.expenseName.value = ''; this.elements.expenseAmount.value = ''; this.elements.expenseName.focus();
+                } else if (!incomeVal) this.showToast('Please enter valid data', 'error');
+                this.saveState();
+                this.render();
+            }
 
-       store.push({
-           addincome:income || "",
-           addexpense1:expense1 || "",
-           addexpense2:expense2 || "",
-           addexpense3:expense3 || ""
-       })
+            deleteExpense(id) { this.state.expenses = this.state.expenses.filter(exp => exp.id !== id); this.saveState(); this.render(); this.showToast('Expense removed', 'success'); }
 
-       localStorage.setItem('key',JSON.stringify(store));
+            resetData() { this.state = { income: 0, expenses: [] }; this.saveState(); this.render(); this.showToast('All data reset', 'success'); }
 
-       income_entry_variable.value=''
-       expense_entry_variable1.value=''
-       expense_entry_variable2.value=''
-       expense_entry_variable3.value=''
+            formatCurrency(num) { return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(num); }
 
-        displaybalance();
-       }
+            render() {
+                const totalExpenses = this.state.expenses.reduce((acc, curr) => acc + curr.amount, 0);
+                const balance = this.state.income - totalExpenses;
+                this.animateValue(this.elements.displayIncome, this.state.income);
+                this.animateValue(this.elements.displayExpenses, totalExpenses);
+                this.animateValue(this.elements.displayBalance, balance);
+                this.renderList();
+                this.renderChart(totalExpenses);
+            }
 
-function displaybalance() {
-    display_income.innerHTML = "";
-    display_expense1.innerHTML = "";
-    display_expense2.innerHTML = "";
-    display_expense3.innerHTML = "";
+            animateValue(element, endValue) {
+                const startValue = parseFloat(element.innerText.replace(/[^0-9.-]+/g,"")) || 0;
+                if(startValue === endValue) return;
+                const obj = { val: startValue };
+                gsap.to(obj, { val: endValue, duration: 0.5, ease: "power2.out", onUpdate: () => { element.innerText = this.formatCurrency(obj.val); }});
+            }
 
-    let Totalexpenses = 0;
-    let Totalincome = 0;
+            renderList() {
+                const list = this.elements.expenseList;
+                list.innerHTML = '';
+                if (this.state.expenses.length === 0) {
+                    list.innerHTML = `<div class="empty-state"><i class="fas fa-clipboard-list"></i><p>No expenses recorded.</p></div>`;
+                    return;
+                }
+                this.state.expenses.forEach(exp => {
+                    const item = document.createElement('div');
+                    item.className = 'expense-item';
+                    item.style.borderLeftColor = exp.color;
+                    item.style.opacity = '0'; 
+                    item.innerHTML = `<div class="expense-info"><span class="expense-name">${exp.name}</span></div><div style="display:flex; align-items:center; gap:15px;"><span class="expense-amount">-${this.formatCurrency(exp.amount)}</span><div class="expense-actions"><button class="action-btn delete-btn" data-id="${exp.id}" title="Delete"><i class="fas fa-trash"></i></button></div></div>`;
+                    list.appendChild(item);
+                });
+                gsap.to(".expense-item", { duration: 0.4, opacity: 1, x: 0, stagger: 0.05, ease: "back.out(1.7)" });
+            }
 
-    store.forEach(Element => {
-        display_income.innerHTML += `<h1>${Element.addincome}</h1>`;
-        display_expense1.innerHTML += `<h1>${Element.addexpense1}</h1>`;
-        display_expense2.innerHTML += `<h1>${Element.addexpense2}</h1>`;
-        display_expense3.innerHTML += `<h1>${Element.addexpense3}</h1>`;
+            renderChart(totalExpenses) {
+                const chart = this.elements.expenseChart;
+                const legend = this.elements.chartLegend;
+                if (totalExpenses === 0) {
+                    chart.style.background = `conic-gradient(#e2e8f0 0deg 360deg)`;
+                    legend.innerHTML = '<span class="empty-state-text">Add expenses to see breakdown</span>';
+                    return;
+                }
+                let currentAngle = 0;
+                let gradientString = [];
+                let legendHTML = '';
+                this.state.expenses.forEach(exp => {
+                    const angle = (exp.amount / totalExpenses) * 360;
+                    const endAngle = currentAngle + angle;
+                    gradientString.push(`${exp.color} ${currentAngle}deg ${endAngle}deg`);
+                    legendHTML += `<div class="legend-item"><div class="legend-color" style="background:${exp.color}"></div><span>${exp.name} (${Math.round((exp.amount / totalExpenses)*100)}%)</span></div>`;
+                    currentAngle = endAngle;
+                });
+                gsap.to(chart, { duration: 1, backgroundImage: `conic-gradient(${gradientString.join(', ')})`, ease: "power2.out" });
+                legend.innerHTML = legendHTML;
+            }
 
-        Totalincome += Number(Element.addincome);
-        Totalexpenses += Number(Element.addexpense1) + Number(Element.addexpense2) + Number(Element.addexpense3);
-    });
+            showToast(message, type = 'success') {
+                const toast = document.createElement('div');
+                toast.className = `toast ${type}`;
+                const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+                toast.innerHTML = `<i class="fas ${icon}" style="color: ${type === 'success' ? 'var(--success)' : 'var(--danger)'}"></i><span>${message}</span>`;
+                this.elements.toastContainer.appendChild(toast);
+                gsap.to(toast, { x: 0, duration: 0.5, ease: "power3.out" });
+                setTimeout(() => { gsap.to(toast, { x: "120%", duration: 0.5, ease: "power3.in", onComplete: () => toast.remove() }); }, 3000);
+            }
+        }
 
-    totalid.value = Totalexpenses;
-    let totalsaving = Totalincome - Totalexpenses;
-
-    if (Totalincome === 0 && Totalexpenses === 0) {
-        saving.value = "";
-    } else if (totalsaving <= 0) {
-        saving.value = "No savings";
-    } else {
-        saving.value = totalsaving;
-    }
-}
-
-displaybalance();
-
-function change2() {
-   let name = prompt('Enter name for income field:');
-  if (name) {
-    hh2.innerText = name.trim();
-    localStorage.setItem('hh2_name', name.trim());
-  }
-}
-hh2.innerText=localStorage.getItem('hh2_name') || "Expense 1"
-
-function change3() {
-   let name = prompt('Enter name for income field:');
-  if (name) {
-    hh3.innerText = name.trim();
-    localStorage.setItem('hh3_name', name.trim());
-  }
-}
-hh3.innerText=localStorage.getItem('hh3_name') || "Expense 2"
-
-function change4() {
-   let name = prompt('Enter name for income field:');
-  if (name) {
-    hh4.innerText = name.trim();
-    localStorage.setItem('hh4_name', name.trim());
-  }
-}
-hh4.innerText=localStorage.getItem('hh4_name') || "Expense 3"
-
-function del(){
-  store.forEach(element => {
-      element.addincome=""
-  });
-  localStorage.setItem('key',JSON.stringify(store));
-  displaybalance();
-}
-
-function del2(){
-  store.forEach(element => {
-      element.addexpense1=""
-  });
-  localStorage.setItem('key',JSON.stringify(store));
-  displaybalance();
-}
-
-function del3(){
-  store.forEach(element => {
-      element.addexpense2=""
-  });
-  localStorage.setItem('key',JSON.stringify(store));
-  displaybalance();
-}
-
-function del4(){
-  store.forEach(element => {
-      element.addexpense3=""
-  });
-  localStorage.setItem('key',JSON.stringify(store));
-  displaybalance();
-}
-
-function globalremove(){
-    store.forEach(element => {
-      element.addincome=""
-      element.addexpense1=""
-      element.addexpense2=""
-      element.addexpense3=""
-    });
-    localStorage.setItem('key',JSON.stringify(store));
-    displaybalance();
-}
+        document.addEventListener('DOMContentLoaded', () => { const app = new BudgetApp(); });
     </script>
 </body>
 </html>
